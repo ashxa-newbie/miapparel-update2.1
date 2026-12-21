@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useAppConfig } from '../contexts/ConfigContext';
 import { Product, ProductCategory } from '../types';
-import { PRODUCT_CATEGORIES, WORKSHOP_BRANCHES } from '../data/categories';
+import { WORKSHOP_BRANCHES } from '../data/categories';
 
 type Props = {
   searchQuery: string;
@@ -71,7 +71,7 @@ export default function Header({
   onOpenInquiry,
   onGoHome,
 }: Props) {
-  const { config: siteConfig, products } = useAppConfig();
+  const { config: siteConfig, categories, products } = useAppConfig();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isCityOpen, setIsCityOpen] = useState(false);
@@ -523,7 +523,7 @@ export default function Header({
                 Kategori Layanan
               </p>
               <div className="grid grid-cols-2 gap-1.5">
-                {PRODUCT_CATEGORIES.map((cat) => (
+                {categories.map((cat) => (
                   <button
                     key={cat.id}
                     type="button"

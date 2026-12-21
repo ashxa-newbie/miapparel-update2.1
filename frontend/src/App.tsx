@@ -23,7 +23,7 @@ function MainApp() {
   const [inquiryItems, setInquiryItems] = useState<InquiryItem[]>([]);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
 
-  const { loading, error } = useAppConfig();
+  const { loading, error, retry } = useAppConfig();
 
   const handleSelectProduct = (product: Product) => {
     setSelectedProduct(product);
@@ -96,8 +96,15 @@ function MainApp() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-red-500 font-bold">{error}</p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-6 text-center gap-4">
+        <p className="text-red-600 font-bold max-w-md">{error}</p>
+        <button
+          type="button"
+          onClick={retry}
+          className="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold transition-colors cursor-pointer"
+        >
+          Coba Lagi
+        </button>
       </div>
     );
   }

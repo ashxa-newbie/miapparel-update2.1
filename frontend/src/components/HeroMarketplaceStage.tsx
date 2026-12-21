@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import HeroBannerCarousel from './HeroBannerCarousel';
 import { Product, ProductCategory } from '../types';
-import { PRODUCT_CATEGORIES } from '../data/categories';
 import { useAppConfig } from '../contexts/ConfigContext';
 
 type Props = {
@@ -38,7 +37,7 @@ export default function HeroMarketplaceStage({
   onSelectCategory,
   onSelectProduct,
 }: Props) {
-  const { products } = useAppConfig();
+  const { categories, products } = useAppConfig();
   const [hoveredCategory, setHoveredCategory] = useState<ProductCategory | null>(null);
 
   const dtfProduct = products.find((p) => p.id === 1) || products[0];
@@ -67,7 +66,7 @@ export default function HeroMarketplaceStage({
           >
             <div className="bg-white border border-t-0 border-gray-200 rounded-b-2xl shadow-sm overflow-hidden h-full flex flex-col justify-between">
               <div className="divide-y divide-gray-100">
-                {PRODUCT_CATEGORIES.map((cat) => {
+                {categories.map((cat) => {
                   const Icon = categoryIcons[cat.id];
                   const isActive = selectedCategory === cat.id || hoveredCategory === cat.id;
                   return (
@@ -115,7 +114,7 @@ export default function HeroMarketplaceStage({
                   <div>
                     <h4 className="text-sm font-bold text-gray-900">{hoveredCategory}</h4>
                     <p className="text-[11px] text-gray-500">
-                      {PRODUCT_CATEGORIES.find((c) => c.id === hoveredCategory)?.shortDesc}
+                      {categories.find((c) => c.id === hoveredCategory)?.shortDesc}
                     </p>
                   </div>
                   <button
@@ -290,7 +289,7 @@ export default function HeroMarketplaceStage({
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-2">
-                {PRODUCT_CATEGORIES.map((cat) => {
+                {categories.map((cat) => {
                   const Icon = categoryIcons[cat.id];
                   const active = selectedCategory === cat.id;
                   return (

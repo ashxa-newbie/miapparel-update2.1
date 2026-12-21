@@ -23,6 +23,18 @@ export type Product = {
   orderGuide?: string[];
 };
 
+export interface CategoryMeta {
+  id: ProductCategory;
+  slug: string;
+  label: string;
+  shortDesc: string;
+  items: string[];
+}
+
+export interface CategoryInfo extends CategoryMeta {
+  productCount: number;
+}
+
 export type ProductionPhase = 'queue' | 'printing' | 'sewing' | 'shipping' | 'completed';
 
 export interface OrderTracking {

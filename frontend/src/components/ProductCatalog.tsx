@@ -1,7 +1,6 @@
 import { Search, X, Clock, ArrowRight } from 'lucide-react';
 import { Product, ProductCategory } from '../types';
 import { useAppConfig } from '../contexts/ConfigContext';
-import { PRODUCT_CATEGORIES } from '../data/categories';
 
 type Props = {
   searchQuery: string;
@@ -33,7 +32,7 @@ export default function ProductCatalog({
   onSelectCategory,
   onSelectProduct,
 }: Props) {
-  const { products } = useAppConfig();
+  const { categories, products } = useAppConfig();
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
@@ -93,7 +92,7 @@ export default function ProductCatalog({
           >
             Semua Produk
           </button>
-          {PRODUCT_CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat.id}
               type="button"

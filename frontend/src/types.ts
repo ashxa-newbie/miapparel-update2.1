@@ -6,6 +6,41 @@ export type ProductCategory =
   | 'Banner & Promosi'
   | 'Merchandise & Souvenir';
 
+export interface SiteConfig {
+  name: string;
+  company: string;
+  tagline: string;
+  description: string;
+  heroDescription: string;
+  whatsapp: {
+    number: string;
+    display: string;
+    messageTemplate: string;
+  };
+  email: string;
+  address: string;
+  googleMapsUrl?: string;
+  instagram: {
+    main: string;
+    mainLink: string;
+    dtf: string;
+    dtfLink: string;
+  };
+  facebook: string;
+  tiktok: string;
+  shopee?: string;
+  shopeeUrl?: string;
+}
+
+export interface CategoryInfo {
+  id: ProductCategory;
+  slug: string;
+  label: string;
+  shortDesc: string;
+  items: string[];
+  productCount: number;
+}
+
 export type Product = {
   id: number;
   name: string;
@@ -36,6 +71,14 @@ export type InquiryItem = {
 
 export type ProductionPhase = 'queue' | 'printing' | 'sewing' | 'shipping' | 'completed';
 
+export interface OrderSample {
+  orderId: string;
+  customerName: string;
+  productName: string;
+  currentPhase: ProductionPhase;
+  statusTitle: string;
+}
+
 export interface OrderTracking {
   orderId: string;
   customerName: string;
@@ -62,4 +105,44 @@ export interface OrderTracking {
     current: boolean;
     description: string;
   }[];
+}
+
+export interface PaginationMeta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrev: boolean;
+  filters?: {
+    category: ProductCategory | null;
+    q: string | null;
+    featured: boolean | null;
+    sort: string;
+    order: 'asc' | 'desc';
+  };
+}
+
+export interface ApiSuccessResponse<T, M = Record<string, unknown>> {
+  success: true;
+  data: T;
+  meta?: M;
+}
+
+export interface ApiErrorResponse {
+  success: false;
+  error: {
+    code: string;
+    message: string;
+    details?: unknown;
+  };
+}
+
+export interface HealthResponse {
+  status: string;
+  service: string;
+  version: string;
+  environment: string;
+  timestamp: string;
+  uptimeSeconds: number;
 }

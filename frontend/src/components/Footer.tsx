@@ -1,6 +1,5 @@
 import { Phone, Mail, MapPin, Instagram, Facebook, Clock } from 'lucide-react';
 import { useAppConfig } from '../contexts/ConfigContext';
-import { PRODUCT_CATEGORIES } from '../data/categories';
 import { ProductCategory } from '../types';
 
 type Props = {
@@ -8,7 +7,7 @@ type Props = {
 };
 
 export default function Footer({ onSelectCategory }: Props) {
-  const { config: siteConfig } = useAppConfig();
+  const { config: siteConfig, categories } = useAppConfig();
   if (!siteConfig) return null;
 
   const shippingPartners = ['J&T Cargo', 'JNE', 'SiCepat', 'Instant Courier', 'Ambil di Workshop'];
@@ -70,7 +69,7 @@ export default function Footer({ onSelectCategory }: Props) {
               Kategori Layanan
             </h4>
             <ul className="space-y-2 text-xs">
-              {PRODUCT_CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <li key={cat.id}>
                   <a
                     href="#katalog"

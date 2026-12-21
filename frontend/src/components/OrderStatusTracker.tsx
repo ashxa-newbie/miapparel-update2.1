@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
 import {
   Search,
   Package,
@@ -16,240 +16,108 @@ import {
   Users
 } from 'lucide-react';
 import { useAppConfig } from '../contexts/ConfigContext';
-import { OrderTracking, ProductionPhase } from '../types';
+import { apiClient, ApiClientError, isAbortError } from '../lib/api';
+import { OrderSample, OrderTracking, ProductionPhase } from '../types';
 
-// Client-side fallback dataset in case of network issue
-const fallbackOrders: OrderTracking[] = [
-  {
-    orderId: 'MI-7821',
-    customerName: 'Fajar Pratama',
-    teamName: 'Garuda FC Tangerang',
-    productName: 'Jersey Sepak Bola Sublim Full Print',
-    quantity: 24,
-    orderDate: '3 September 2026',
-    estimatedCompletion: '8 September 2026',
-    currentPhase: 'printing',
-    phasePercentage: 45,
-    statusTitle: 'Tahap Printing Sublim & Heat Press',
-    notes: 'Kertas sublimasi telah dicetak dengan tinta original Epson Hi-Definition. Saat ini proses transfer panas (heat press roll) ke kain Milano Anti-UV.',
-    details: {
-      material: 'Dry-fit Milano 150gsm',
-      model: 'Jersey Setelan (Baju + Celana)',
-      collar: 'V-Neck Rib Hitam',
-      sleeve: 'Lengan Pendek'
-    },
-    timeline: [
-      {
-        phase: 'queue',
-        title: 'Konfirmasi Desain & Antrean',
-        date: '3 Sep 2026, 09:30 WIB',
-        completed: true,
-        current: false,
-        description: 'Mockup vector dan data nama/nomor pemain disetujui.'
-      },
-      {
-        phase: 'printing',
-        title: 'Printing Sublim & Press',
-        date: '5 Sep 2026, 14:15 WIB',
-        completed: false,
-        current: true,
-        description: 'Pencetakan pola jersey pada kain dan proses sublimasi suhu 200°C.'
-      },
-      {
-        phase: 'sewing',
-        title: 'Cutting & Jahit (Sewing)',
-        date: 'Estimasi: 6 Sep 2026',
-        completed: false,
-        current: false,
-        description: 'Pemotongan pola presisi dan perakitan jahit kumis/rantai.'
-      },
-      {
-        phase: 'shipping',
-        title: 'QC & Pengiriman (Shipping)',
-        date: 'Estimasi: 8 Sep 2026',
-        completed: false,
-        current: false,
-        description: 'Pemeriksaan kualitas akhir, steam uap, dan pengiriman.'
-      }
-    ]
-  },
-  {
-    orderId: 'MI-6540',
-    customerName: 'Rian Hendrawan',
-    teamName: 'Bintang Muda Volleyball Club',
-    productName: 'Jersey Voli Custom Full Print',
-    quantity: 18,
-    orderDate: '1 September 2026',
-    estimatedCompletion: '6 September 2026',
-    currentPhase: 'sewing',
-    phasePercentage: 75,
-    statusTitle: 'Tahap Cutting Pola & Penjahitan (Sewing)',
-    notes: 'Semua lembaran kain sublim telah lolos inspeksi warna dan kini sedang dirakit di lini penjahitan (pasang kerah O-neck & jahit obras 4 benang).',
-    details: {
-      material: 'Dry-fit Benzema Breathable',
-      model: 'Atasan Jersey Voli Tanpa Lengan',
-      collar: 'O-Neck Solid Navy',
-      sleeve: 'Sleeveless'
-    },
-    timeline: [
-      {
-        phase: 'queue',
-        title: 'Konfirmasi Desain & Antrean',
-        date: '1 Sep 2026, 11:00 WIB',
-        completed: true,
-        current: false,
-        description: 'Data pemain dan sponsor dada telah disetujui.'
-      },
-      {
-        phase: 'printing',
-        title: 'Printing Sublim & Press',
-        date: '3 Sep 2026, 16:30 WIB',
-        completed: true,
-        current: false,
-        description: 'Pewarnaan sublimasi selesai dengan warna cerah dan tajam.'
-      },
-      {
-        phase: 'sewing',
-        title: 'Cutting & Jahit (Sewing)',
-        date: '5 Sep 2026, 10:00 WIB',
-        completed: false,
-        current: true,
-        description: 'Kain sedang dijahit oleh operator konveksi profesional.'
-      },
-      {
-        phase: 'shipping',
-        title: 'QC & Pengiriman (Shipping)',
-        date: 'Estimasi: 6 Sep 2026',
-        completed: false,
-        current: false,
-        description: 'Quality control benang, packing satuan, dan kirim.'
-      }
-    ]
-  },
-  {
-    orderId: 'MI-5120',
-    customerName: 'Agus Setiawan',
-    teamName: 'Komunitas Gowes Serpong BSD',
-    productName: 'Jersey Sepeda Roadbike Zipper',
-    quantity: 32,
-    orderDate: '28 Agustus 2026',
-    estimatedCompletion: '5 September 2026',
-    currentPhase: 'shipping',
-    phasePercentage: 95,
-    statusTitle: 'Tahap Pengiriman (Shipping) / Siap Diambil',
-    notes: 'Produksi selesai 100%. Telah melewati QC ketat, dipacking polybag ziplock per ukuran, dan telah diserahkan ke kurir ekspedisi (No. Resi: JT9928192301).',
-    details: {
-      material: 'Dry-fit Brazil Premium + Mesh Ventilasi',
-      model: 'Jersey Sepeda Resleting Depan Penuh',
-      collar: 'Kerah Stand Collar',
-      sleeve: 'Lengan Pendek + 3 Kantong Belakang'
-    },
-    timeline: [
-      {
-        phase: 'queue',
-        title: 'Konfirmasi Desain & Antrean',
-        date: '28 Ags 2026, 10:20 WIB',
-        completed: true,
-        current: false,
-        description: 'Desain jersey sepeda dan ukuran disetujui.'
-      },
-      {
-        phase: 'printing',
-        title: 'Printing Sublim & Press',
-        date: '30 Ags 2026, 15:40 WIB',
-        completed: true,
-        current: false,
-        description: 'Hasil cetak tajam dengan gradasi presisi tinggi.'
-      },
-      {
-        phase: 'sewing',
-        title: 'Cutting & Jahit (Sewing)',
-        date: '2 Sep 2026, 17:00 WIB',
-        completed: true,
-        current: false,
-        description: 'Pemasangan ritsleting YKK dan saku belakang tuntas.'
-      },
-      {
-        phase: 'shipping',
-        title: 'QC & Pengiriman (Shipping)',
-        date: '5 Sep 2026, 09:15 WIB',
-        completed: true,
-        current: true,
-        description: 'Paket telah dikirim via ekspedisi J&T Cargo.'
-      }
-    ]
-  }
-];
-
-const sampleOrders = [
-  { id: 'MI-7821', phase: 'Printing', label: 'Cetak Sublim' },
-  { id: 'MI-6540', phase: 'Sewing', label: 'Jahit Pola' },
-  { id: 'MI-5120', phase: 'Shipping', label: 'Pengiriman' }
-];
+const PHASE_LABEL: Record<ProductionPhase, string> = {
+  queue: 'Antrean',
+  printing: 'Cetak Sublim',
+  sewing: 'Jahit Pola',
+  shipping: 'Pengiriman',
+  completed: 'Selesai',
+};
 
 export default function OrderStatusTracker() {
   const { config: siteConfig } = useAppConfig();
   const [searchInput, setSearchInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [orderData, setOrderData] = useState<OrderTracking | null>(null);
+  const [sampleOrders, setSampleOrders] = useState<OrderSample[]>([]);
   const [notFoundQuery, setNotFoundQuery] = useState<string | null>(null);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
+  const activeSearchRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    apiClient
+      .getOrderSamples(controller.signal)
+      .then((res) => {
+        if (!controller.signal.aborted) {
+          setSampleOrders(res.data);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!isAbortError(err)) {
+          setSampleOrders([]);
+        }
+      });
+
+    return () => {
+      controller.abort();
+      activeSearchRef.current?.abort();
+    };
+  }, []);
 
   const fetchOrder = async (queryId: string) => {
     const cleanId = queryId.trim().toUpperCase();
     if (!cleanId) return;
 
+    activeSearchRef.current?.abort();
+    const controller = new AbortController();
+    activeSearchRef.current = controller;
+
     setLoading(true);
     setNotFoundQuery(null);
+    setApiError(null);
     setHasSearched(true);
 
     try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(cleanId)}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.found && data.order) {
-          setOrderData(data.order);
-          setLoading(false);
-          return;
-        }
+      const res = await apiClient.trackOrder(cleanId, controller.signal);
+      if (controller.signal.aborted) return;
+
+      if (res.data.found && res.data.order) {
+        setOrderData(res.data.order);
+      } else {
+        setOrderData(null);
+        setNotFoundQuery(cleanId);
       }
-    } catch {
-      // Backend request fallback to local dataset
-    }
+    } catch (err: unknown) {
+      if (isAbortError(err) || controller.signal.aborted) return;
 
-    // Fallback search locally
-    const matched = fallbackOrders.find(
-      (o) =>
-        o.orderId.toUpperCase() === cleanId ||
-        o.orderId.replace(/[^A-Z0-9]/g, '') === cleanId.replace(/[^A-Z0-9]/g, '')
-    );
-
-    if (matched) {
-      setOrderData(matched);
-      setNotFoundQuery(null);
-    } else {
       setOrderData(null);
-      setNotFoundQuery(cleanId);
+      if (err instanceof ApiClientError && err.status === 404) {
+        setNotFoundQuery(cleanId);
+      } else if (err instanceof ApiClientError) {
+        setApiError(err.message);
+      } else {
+        setApiError('Gagal memeriksa status pesanan. Silakan coba beberapa saat lagi.');
+      }
+    } finally {
+      if (activeSearchRef.current === controller) {
+        setLoading(false);
+      }
     }
-    setLoading(false);
   };
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (searchInput.trim()) {
-      fetchOrder(searchInput);
+      void fetchOrder(searchInput);
     }
   };
 
   const handleSelectSample = (sampleId: string) => {
     setSearchInput(sampleId);
-    fetchOrder(sampleId);
+    void fetchOrder(sampleId);
   };
 
   const handleReset = () => {
+    activeSearchRef.current?.abort();
     setSearchInput('');
     setOrderData(null);
     setNotFoundQuery(null);
+    setApiError(null);
     setHasSearched(false);
   };
 
@@ -349,20 +217,24 @@ export default function OrderStatusTracker() {
           </form>
 
           {/* Quick Sample Selector */}
-          <div className="mt-4 pt-4 border-t border-gray-200/70 flex flex-wrap items-center gap-2 text-xs text-gray-500">
-            <span className="font-semibold text-gray-700">Coba Contoh ID:</span>
-            {sampleOrders.map((sample) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => handleSelectSample(sample.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-blue-50 border border-gray-200 hover:border-blue-300 text-gray-700 hover:text-blue-900 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer shadow-2xs"
-              >
-                <span>{sample.id}</span>
-                <span className="text-[10px] text-gray-400 font-sans font-normal">({sample.label})</span>
-              </button>
-            ))}
-          </div>
+          {sampleOrders.length > 0 && (
+            <div className="mt-4 pt-4 border-t border-gray-200/70 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+              <span className="font-semibold text-gray-700">Coba Contoh ID:</span>
+              {sampleOrders.map((sample) => (
+                <button
+                  key={sample.orderId}
+                  type="button"
+                  onClick={() => handleSelectSample(sample.orderId)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-blue-50 border border-gray-200 hover:border-blue-300 text-gray-700 hover:text-blue-900 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer shadow-2xs"
+                >
+                  <span>{sample.orderId}</span>
+                  <span className="text-[10px] text-gray-400 font-sans font-normal">
+                    ({PHASE_LABEL[sample.currentPhase] || sample.currentPhase})
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Results Container */}
@@ -575,6 +447,28 @@ export default function OrderStatusTracker() {
                 </a>
               </div>
             </div>
+          </div>
+        )}
+
+        {/* API Error State */}
+        {hasSearched && apiError && !loading && !orderData && (
+          <div className="max-w-xl mx-auto bg-white rounded-2xl border border-red-200 p-6 sm:p-8 text-center shadow-md animate-in fade-in mb-6">
+            <div className="w-14 h-14 bg-red-50 border border-red-200 rounded-full flex items-center justify-center text-red-600 mx-auto mb-4">
+              <AlertCircle className="w-7 h-7" />
+            </div>
+            <h4 className="text-lg font-bold text-gray-900 mb-2">
+              Gagal Memuat Status Pesanan
+            </h4>
+            <p className="text-xs sm:text-sm text-gray-600 mb-6 leading-relaxed">
+              {apiError}
+            </p>
+            <button
+              type="button"
+              onClick={() => void fetchOrder(searchInput)}
+              className="bg-blue-900 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-colors cursor-pointer"
+            >
+              Coba Lagi
+            </button>
           </div>
         )}
 

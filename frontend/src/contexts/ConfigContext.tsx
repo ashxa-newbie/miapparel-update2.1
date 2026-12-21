@@ -1,56 +1,93 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product } from '../types';
-
-interface Config {
-  name: string;
-  company: string;
-  tagline: string;
-  description: string;
-  heroDescription: string;
-  whatsapp: {
-    number: string;
-    display: string;
-    messageTemplate: string;
-  };
-  email: string;
-  address: string;
-  googleMapsUrl?: string;
-  instagram: {
-    main: string;
-    mainLink: string;
-    dtf: string;
-    dtfLink: string;
-  };
-  facebook: string;
-  tiktok: string;
-  shopee?: string;
-  shopeeUrl?: string;
-}
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
+import { apiClient, ApiClientError, isAbortError } from '../lib/api';
+import type { CategoryInfo, Product, SiteConfig } from '../types';
 
 interface AppData {
-  config: Config | null;
+  config: SiteConfig | null;
+  categories: CategoryInfo[];
   products: Product[];
   loading: boolean;
   error: string | null;
+  retry: () => void;
 }
 
-const ConfigContext = createContext<AppData>({ config: null, products: [], loading: true, error: null });
+const ConfigContext = createContext<AppData>({
+  config: null,
+  categories: [],
+  products: [],
+  loading: true,
+  error: null,
+  retry: () => {},
+});
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<AppData>({ config: null, products: [], loading: true, error: null });
+  const [reloadToken, setReloadToken] = useState(0);
+  const [data, setData] = useState<Omit<AppData, 'retry'>>({
+    config: null,
+    categories: [],
+    products: [],
+    loading: true,
+    error: null,
+  });
 
-  useEffect(() => {
-    Promise.all([
-      fetch('/api/config').then(r => r.ok ? r.json() : Promise.reject('Failed to fetch config')),
-      fetch('/api/products').then(r => r.ok ? r.json() : Promise.reject('Failed to fetch products'))
-    ]).then(([config, products]) => {
-      setData({ config, products, loading: false, error: null });
-    }).catch(err => {
-      setData(prev => ({ ...prev, loading: false, error: err.toString() }));
-    });
+  const retry = useCallback(() => {
+    setReloadToken((prev) => prev + 1);
   }, []);
 
-  return <ConfigContext.Provider value={data}>{children}</ConfigContext.Provider>;
+  useEffect(() => {
+    const controller = new AbortController();
+
+    setData((prev) => ({
+      ...prev,
+      loading: true,
+      error: null,
+    }));
+
+    Promise.all([
+      apiClient.getConfig(controller.signal),
+      apiClient.getCategories(controller.signal),
+      apiClient.getProducts({ limit: 50 }, controller.signal),
+    ])
+      .then(([configRes, categoriesRes, productsRes]) => {
+        if (controller.signal.aborted) return;
+        setData({
+          config: configRes.data,
+          categories: categoriesRes.data,
+          products: productsRes.data,
+          loading: false,
+          error: null,
+        });
+      })
+      .catch((err: unknown) => {
+        if (isAbortError(err) || controller.signal.aborted) return;
+        const message =
+          err instanceof ApiClientError
+            ? err.message
+            : 'Gagal memuat data website dari server. Silakan coba lagi.';
+        setData((prev) => ({
+          ...prev,
+          loading: false,
+          error: message,
+        }));
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [reloadToken]);
+
+  return (
+    <ConfigContext.Provider value={{ ...data, retry }}>
+      {children}
+    </ConfigContext.Provider>
+  );
 }
 
 export const useAppConfig = () => useContext(ConfigContext);

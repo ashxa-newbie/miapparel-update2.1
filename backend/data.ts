@@ -1,4 +1,4 @@
-import { Product, OrderTracking } from './types';
+import { Product, OrderTracking, CategoryMeta } from './types.js';
 
 export const siteConfig = {
   name: "MI Apparel",
@@ -25,6 +25,51 @@ export const siteConfig = {
   shopee: "MI Apparel Official",
   shopeeUrl: "https://shopee.co.id/miapparel"
 };
+
+export const categories: CategoryMeta[] = [
+  {
+    id: "Sublim & Jersey",
+    slug: "sublim-jersey",
+    label: "Sublim & Jersey",
+    shortDesc: "Full print olahraga & komunitas",
+    items: ["Jersey Sublim Custom"]
+  },
+  {
+    id: "Sablon & Kaos",
+    slug: "sablon-kaos",
+    label: "Sablon & Kaos",
+    shortDesc: "Cotton combed 24s / 30s custom",
+    items: ["Kaos Sablon Custom"]
+  },
+  {
+    id: "Cetak DTF & Polyflex",
+    slug: "cetak-dtf-polyflex",
+    label: "Cetak DTF & Polyflex",
+    shortDesc: "DTF meteran 58cm & cutting polyflex",
+    items: ["Cetak DTF Meteran", "Cutting Sablon Polyflex"]
+  },
+  {
+    id: "Seragam & Kemeja",
+    slug: "seragam-kemeja",
+    label: "Seragam & Kemeja",
+    shortDesc: "Polo shirt, PDH, PDL & seragam kerja",
+    items: ["Polo Shirt Custom", "Kemeja dan Seragam Konveksi"]
+  },
+  {
+    id: "Banner & Promosi",
+    slug: "banner-promosi",
+    label: "Banner & Promosi",
+    shortDesc: "Media promosi usaha & acara",
+    items: ["Cetak Banner Custom"]
+  },
+  {
+    id: "Merchandise & Souvenir",
+    slug: "merchandise-souvenir",
+    label: "Merchandise & Souvenir",
+    shortDesc: "Lanyard, topi bordir, mug & tumbler",
+    items: ["Custom Lanyard", "Topi Bordir Custom", "Mug dan Tumbler Custom"]
+  }
+];
 
 export const products: Product[] = [
   {
