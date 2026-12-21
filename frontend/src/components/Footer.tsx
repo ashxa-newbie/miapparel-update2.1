@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, Instagram, Facebook, Clock } from 'lucide-react';
 import { useAppConfig } from '../contexts/ConfigContext';
+import { paymentMethods, shippingPartners } from '../data/footerAssets';
 import { ProductCategory } from '../types';
 
 type Props = {
@@ -9,9 +10,6 @@ type Props = {
 export default function Footer({ onSelectCategory }: Props) {
   const { config: siteConfig, categories } = useAppConfig();
   if (!siteConfig) return null;
-
-  const shippingPartners = ['J&T Cargo', 'JNE', 'SiCepat', 'Instant Courier', 'Ambil di Workshop'];
-  const paymentMethods = ['Transfer BCA', 'Mandiri', 'BRI', 'QRIS', 'Cash Workshop'];
 
   return (
     <footer className="bg-[#111827] text-gray-300 pt-12 pb-8 border-t border-gray-800">
@@ -160,14 +158,21 @@ export default function Footer({ onSelectCategory }: Props) {
             <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
               Jasa Pengiriman
             </h4>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               {shippingPartners.map((partner) => (
-                <span
-                  key={partner}
-                  className="text-[11px] font-semibold bg-gray-800 text-gray-200 border border-gray-700 px-3 py-1 rounded-md"
+                <div
+                  key={partner.name}
+                  title={partner.name}
+                  className="bg-white rounded-lg h-11 w-[104px] sm:w-[112px] px-2.5 py-1.5 flex items-center justify-center border border-gray-700/40 shadow-xs transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  {partner}
-                </span>
+                  <img
+                    src={partner.image}
+                    alt={partner.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-8 max-w-full w-auto h-auto object-contain select-none"
+                  />
+                </div>
               ))}
             </div>
           </div>
@@ -175,14 +180,21 @@ export default function Footer({ onSelectCategory }: Props) {
             <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
               Metode Pembayaran
             </h4>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               {paymentMethods.map((method) => (
-                <span
-                  key={method}
-                  className="text-[11px] font-semibold bg-gray-800 text-gray-200 border border-gray-700 px-3 py-1 rounded-md"
+                <div
+                  key={method.name}
+                  title={method.name}
+                  className="bg-white rounded-lg h-11 w-[104px] sm:w-[112px] px-2.5 py-1.5 flex items-center justify-center border border-gray-700/40 shadow-xs transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  {method}
-                </span>
+                  <img
+                    src={method.image}
+                    alt={method.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-8 max-w-full w-auto h-auto object-contain select-none"
+                  />
+                </div>
               ))}
             </div>
           </div>
