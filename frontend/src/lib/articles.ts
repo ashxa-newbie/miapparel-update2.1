@@ -3,9 +3,18 @@ import { getAuth } from 'firebase/auth';
 import {
   getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, query, where,
 } from 'firebase/firestore/lite';
-import firebaseConfig from '../../../firebase-applet-config.json';
 
-const app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+// Proyek Firebase khusus artikel. Konfigurasi web ini memang publik;
+// keamanan data diatur oleh firestore.rules.
+const firebaseConfig = {
+  apiKey: 'AIzaSyAvVWSWnWvsUGPAN8MGlCZz6F3Mhxne1Lc',
+  authDomain: 'gen-lang-client-06582729-268bb.firebaseapp.com',
+  projectId: 'gen-lang-client-06582729-268bb',
+  appId: '1:582904053985:web:fb695383e542f072e037a0',
+};
+
+// Diberi nama supaya tidak bentrok dengan Firebase milik fitur upload Drive.
+const app = getApps().find((a) => a.name === 'artikel') ?? initializeApp(firebaseConfig, 'artikel');
 export const auth = getAuth(app);
 const db = getFirestore(app);
 const artikel = collection(db, 'artikel');
