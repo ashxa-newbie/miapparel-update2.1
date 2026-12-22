@@ -96,7 +96,7 @@ export default function Admin() {
         <button
           type="button"
           className={`${button} bg-blue-900 text-white`}
-          onClick={() => signInWithPopup(auth, new GoogleAuthProvider()).catch(() => setMessage('Login dibatalkan atau gagal.'))}
+          onClick={() => signInWithPopup(auth, new GoogleAuthProvider()).catch((err) => { console.error(err); setMessage(`Login dibatalkan atau gagal (kode: ${err?.code ?? 'tidak diketahui'}).`); })}
         >
           Masuk dengan Google
         </button>
