@@ -490,6 +490,12 @@ export default function Header({
                 >
                   Temukan Kami
                 </a>
+                <a
+                  href="/artikel"
+                  className="px-3 py-2.5 text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  Artikel
+                </a>
               </nav>
             </div>
 
@@ -553,6 +559,7 @@ export default function Header({
               <a href="#lokasi" onClick={() => handleAnchorNav('lokasi')}>
                 Temukan Kami
               </a>
+              <a href="/artikel">Artikel</a>
             </div>
 
             <a

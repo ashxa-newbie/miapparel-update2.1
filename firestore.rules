@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['GANTI_DENGAN_EMAIL_ADMIN@gmail.com'];
+    }
+    match /artikel/{slug} {
+      allow read: if isAdmin() || resource.data.terbit == true;
+      allow write: if isAdmin();
+    }
+  }
+}
