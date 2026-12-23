@@ -24,7 +24,7 @@ interface HandlerOptions {
   rateLimitMax?: number;
 }
 
-function withApiGuard(
+export function withApiGuard(
   options: HandlerOptions,
   handler: (req: ApiRequest, res: ApiResponse) => Promise<void> | void
 ) {

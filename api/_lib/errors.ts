@@ -2,6 +2,8 @@ export type ApiErrorCode =
   | 'BAD_REQUEST'
   | 'VALIDATION_ERROR'
   | 'NOT_FOUND'
+  | 'UNAUTHORIZED'
+  | 'FORBIDDEN'
   | 'METHOD_NOT_ALLOWED'
   | 'RATE_LIMITED'
   | 'INTERNAL_SERVER_ERROR';
