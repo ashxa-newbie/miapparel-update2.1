@@ -5,9 +5,10 @@ import { ProductCategory } from '../types';
 
 type Props = {
   onSelectCategory?: (cat: ProductCategory | 'Semua') => void;
+  homePrefix?: string;
 };
 
-export default function Footer({ onSelectCategory }: Props) {
+export default function Footer({ onSelectCategory, homePrefix = '' }: Props) {
   const { config: siteConfig, categories } = useAppConfig();
   if (!siteConfig) return null;
 
@@ -70,7 +71,7 @@ export default function Footer({ onSelectCategory }: Props) {
               {categories.map((cat) => (
                 <li key={cat.id}>
                   <a
-                    href="#katalog"
+                    href={`${homePrefix}#katalog`}
                     onClick={() => onSelectCategory?.(cat.id)}
                     className="text-gray-400 hover:text-white transition-colors"
                   >
@@ -88,27 +89,27 @@ export default function Footer({ onSelectCategory }: Props) {
             </h4>
             <ul className="space-y-2 text-xs mb-6">
               <li>
-                <a href="#katalog" className="text-gray-400 hover:text-white transition-colors">
+                <a href={`${homePrefix}#katalog`} className="text-gray-400 hover:text-white transition-colors">
                   Produk Pilihan
                 </a>
               </li>
               <li>
-                <a href="#paket-bisnis" className="text-gray-400 hover:text-white transition-colors">
+                <a href={`${homePrefix}#paket-bisnis`} className="text-gray-400 hover:text-white transition-colors">
                   Paket Tim &amp; Bisnis
                 </a>
               </li>
               <li>
-                <a href="#keunggulan" className="text-gray-400 hover:text-white transition-colors">
+                <a href={`${homePrefix}#keunggulan`} className="text-gray-400 hover:text-white transition-colors">
                   Keunggulan MI Apparel
                 </a>
               </li>
               <li>
-                <a href="#alur" className="text-gray-400 hover:text-white transition-colors">
+                <a href={`${homePrefix}#alur`} className="text-gray-400 hover:text-white transition-colors">
                   Cara Mudah Order Online
                 </a>
               </li>
               <li>
-                <a href="#faq" className="text-gray-400 hover:text-white transition-colors">
+                <a href={`${homePrefix}#faq`} className="text-gray-400 hover:text-white transition-colors">
                   Pertanyaan Umum (FAQ)
                 </a>
               </li>
