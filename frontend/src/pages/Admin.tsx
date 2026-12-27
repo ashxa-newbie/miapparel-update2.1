@@ -3,7 +3,7 @@ import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, User 
 import Layout from './Layout';
 import Editor from '../components/article/Editor';
 import ArticleBody, { toDoc } from '../components/article/ArticleBody';
-import { compressImage } from '../lib/image';
+import { storeImage, STORAGE_WARNING } from '../lib/upload';
 import {
   Article, auth, formatDate, getArticle, listAll, removeArticle, saveArticle, slugify, Status, statusOf,
 } from '../lib/articles';
@@ -103,8 +103,9 @@ export default function Admin() {
   const pickImage = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) run(async () => {
-      const sampul = await compressImage(file, 1200, 400_000);
+      const { url: sampul, stored } = await storeImage(file, 'articles/featured', 1600, 400_000);
       setForm((f) => ({ ...f, sampul }));
+      if (!stored) setMessage(STORAGE_WARNING);
     });
   };
 

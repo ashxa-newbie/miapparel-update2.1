@@ -10,11 +10,12 @@ const firebaseConfig = {
   apiKey: 'AIzaSyAvVWSWnWvsUGPAN8MGlCZz6F3Mhxne1Lc',
   authDomain: 'gen-lang-client-06582729-268bb.firebaseapp.com',
   projectId: 'gen-lang-client-06582729-268bb',
+  storageBucket: 'gen-lang-client-06582729-268bb.firebasestorage.app',
   appId: '1:582904053985:web:fb695383e542f072e037a0',
 };
 
 // Diberi nama supaya tidak bentrok dengan Firebase milik fitur upload Drive.
-const app = getApps().find((a) => a.name === 'artikel') ?? initializeApp(firebaseConfig, 'artikel');
+export const app = getApps().find((a) => a.name === 'artikel') ?? initializeApp(firebaseConfig, 'artikel');
 export const auth = getAuth(app);
 const db = getFirestore(app);
 const artikel = collection(db, 'artikel');

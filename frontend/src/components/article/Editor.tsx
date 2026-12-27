@@ -3,7 +3,7 @@ import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import TextAlign from '@tiptap/extension-text-align';
 import Image from '@tiptap/extension-image';
-import { compressImage } from '../../lib/image';
+import { storeImage, STORAGE_WARNING } from '../../lib/upload';
 
 type Props = {
   initial: object;
@@ -54,7 +54,8 @@ export default function Editor({ initial, onChange, onError }: Props) {
     e.target.value = '';
     if (!file) return;
     try {
-      const src = await compressImage(file, 900, 180_000);
+      const { url: src, stored } = await storeImage(file, 'articles/content', 1600, 180_000);
+      if (!stored) onError(STORAGE_WARNING);
       const alt = window.prompt('Deskripsi gambar (alt text)') ?? '';
       const title = window.prompt('Keterangan di bawah gambar (boleh kosong)') ?? '';
       chain().setImage({ src, alt, title }).run();
