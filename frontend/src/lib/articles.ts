@@ -27,7 +27,22 @@ export type Article = {
   sampul: string;
   terbit: boolean;
   tanggal: number;
+  /** Dokumen Tiptap sebagai teks JSON. Artikel lama hanya punya `isi`. */
+  konten?: string;
+  kategori?: string;
+  tag?: string[];
+  penulis?: string;
+  arsip?: boolean;
+  seoJudul?: string;
+  seoDeskripsi?: string;
+  kataKunci?: string;
+  canonical?: string;
+  altSampul?: string;
+  diubah?: number;
 };
+
+export type Status = 'draf' | 'terbit' | 'arsip';
+export const statusOf = (a: Article): Status => (a.arsip ? 'arsip' : a.terbit ? 'terbit' : 'draf');
 
 const newestFirst = (a: Article, b: Article) => b.tanggal - a.tanggal;
 const toArticle = (id: string, data: object) => ({ ...(data as Article), slug: id });
