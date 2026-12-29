@@ -17,7 +17,12 @@ async function startServer() {
     app.use(express.static(distPath));
 
     app.get('*', (req, res) => {
-      if (req.path === '/api' || req.path.startsWith('/api/')) {
+      if (
+        req.path === '/api' ||
+        req.path.startsWith('/api/') ||
+        req.path === '/sitemap.xml' ||
+        req.path === '/robots.txt'
+      ) {
         res.status(404).json({
           success: false,
           error: {

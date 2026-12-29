@@ -9,6 +9,7 @@ import {
   handleHealth,
 } from '../api/_lib/handlers.js';
 import handleAdminMe from '../api/admin/me.js';
+import handleSitemap from '../api/sitemap.js';
 import { applySecurityHeaders } from '../api/_lib/cors.js';
 import { sendError } from '../api/_lib/response.js';
 
@@ -21,6 +22,10 @@ app.use(express.json({ limit: '1mb' }));
 // Delegate every API route to the exact same framework-agnostic handlers
 // deployed as Vercel Serverless Functions under /api.
 // Using app.all() ensures unsupported HTTP methods return 405 JSON consistently.
+app.all(['/sitemap.xml', '/api/sitemap'], (req, res) => {
+  void handleSitemap(req, res);
+});
+
 app.all('/api/admin/me', (req, res) => {
   void handleAdminMe(req, res);
 });
