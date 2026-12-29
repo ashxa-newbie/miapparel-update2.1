@@ -99,8 +99,13 @@ export default function Footer({ onSelectCategory, homePrefix = '' }: Props) {
                 </a>
               </li>
               <li>
-                <a href={`${homePrefix}#keunggulan`} className="text-gray-400 hover:text-white transition-colors">
-                  Keunggulan MI Apparel
+                <a href="/tentang-kami" className="text-gray-400 hover:text-white transition-colors">
+                  Profil Perusahaan
+                </a>
+              </li>
+              <li>
+                <a href={`${homePrefix}#portofolio`} className="text-gray-400 hover:text-white transition-colors">
+                  Portofolio Klien
                 </a>
               </li>
               <li>

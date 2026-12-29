@@ -11,6 +11,7 @@ frontend/public/
     ├── aistudio/                 # Asset internal / placeholder workspace lama
     ├── katalog/                  # Foto katalog produk & galeri detail produk
     ├── payment/                  # Logo resmi metode pembayaran & ikon pembayaran tunai (Footer)
+    ├── portfolio/                # Logo klien & instansi pada bagian Portofolio
     ├── shipping/                 # Logo resmi jasa pengiriman & ikon kurir/pickup (Footer)
     ├── poster-*.png              # Banner/poster promosi hero carousel (lokasi dipertahankan)
     └── README.md                 # Dokumentasi pengelolaan asset ini

@@ -159,7 +159,7 @@ function MainApp() {
               <OrderFlow />
             </FadeInSection>
 
-            {/* 5. Keunggulan MI Apparel */}
+            {/* 5. Profil Perusahaan & Portofolio */}
             <FadeInSection>
               <Advantages />
             </FadeInSection>
