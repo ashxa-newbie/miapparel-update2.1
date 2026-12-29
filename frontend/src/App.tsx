@@ -4,7 +4,7 @@ import HeroMarketplaceStage from './components/HeroMarketplaceStage';
 import ProductCatalog from './components/ProductCatalog';
 import BusinessBentoSection from './components/BusinessBentoSection';
 import OrderFlow from './components/OrderFlow';
-import Advantages from './components/Advantages';
+import CompanyProfile from './components/CompanyProfile';
 import LocationSection from './components/LocationSection';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
@@ -159,9 +159,9 @@ function MainApp() {
               <OrderFlow />
             </FadeInSection>
 
-            {/* 5. Keunggulan MI Apparel */}
+            {/* 5. Profil perusahaan & portofolio */}
             <FadeInSection>
-              <Advantages />
+              <CompanyProfile />
             </FadeInSection>
 
             {/* 6. Informasi Kontak & Lokasi Workshop */}

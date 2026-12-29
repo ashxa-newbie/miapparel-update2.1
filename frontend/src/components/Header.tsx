@@ -474,7 +474,7 @@ export default function Header({
                   onClick={() => handleAnchorNav('keunggulan')}
                   className="px-3 py-2.5 text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap"
                 >
-                  Keunggulan
+                  Profil
                 </a>
                 <a
                   href="#alur"
@@ -551,7 +551,7 @@ export default function Header({
                 Paket Tim &amp; Bisnis
               </a>
               <a href="#keunggulan" onClick={() => handleAnchorNav('keunggulan')}>
-                Keunggulan Kami
+                Profil &amp; Portofolio
               </a>
               <a href="#alur" onClick={() => handleAnchorNav('alur')}>
                 Cara Order
