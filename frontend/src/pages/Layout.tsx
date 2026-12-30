@@ -20,6 +20,7 @@ export default function Layout({ children, showFooter = false }: Props) {
           </a>
           <nav className="flex gap-5 text-sm font-semibold">
             <a href="/" className="hover:text-blue-800">Beranda</a>
+            <a href="/tentang-kami" className="hover:text-blue-800">Tentang Kami</a>
             <a href="/artikel" className="hover:text-blue-800">Artikel</a>
           </nav>
         </div>

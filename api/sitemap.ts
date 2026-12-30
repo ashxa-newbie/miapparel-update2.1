@@ -210,6 +210,11 @@ export default async function handleSitemap(req: ApiRequest, res: ApiResponse): 
       priority: '1.0',
     },
     {
+      loc: `${siteUrl}/tentang-kami`,
+      changefreq: 'monthly',
+      priority: '0.8',
+    },
+    {
       loc: `${siteUrl}/artikel`,
       lastmod: latestArticleMod,
       changefreq: 'weekly',

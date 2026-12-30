@@ -470,11 +470,10 @@ export default function Header({
                   Paket Tim &amp; Bisnis
                 </a>
                 <a
-                  href="#keunggulan"
-                  onClick={() => handleAnchorNav('keunggulan')}
+                  href="/tentang-kami"
                   className="px-3 py-2.5 text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap"
                 >
-                  Profil
+                  Tentang Kami
                 </a>
                 <a
                   href="#alur"
@@ -550,8 +549,8 @@ export default function Header({
               <a href="#paket-bisnis" onClick={() => handleAnchorNav('paket-bisnis')}>
                 Paket Tim &amp; Bisnis
               </a>
-              <a href="#keunggulan" onClick={() => handleAnchorNav('keunggulan')}>
-                Profil &amp; Portofolio
+              <a href="/tentang-kami">
+                Tentang Kami
               </a>
               <a href="#alur" onClick={() => handleAnchorNav('alur')}>
                 Cara Order

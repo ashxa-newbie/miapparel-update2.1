@@ -9,3 +9,15 @@
     @apply font-sans bg-gray-50 text-gray-900;
   }
 }
+
+/* Logo klien berjalan */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { animation: marquee 45s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+.marquee-paused, .marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+  .marquee-copy, .marquee-toggle { display: none; }
+}
